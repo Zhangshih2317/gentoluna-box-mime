@@ -1,6 +1,6 @@
 # Luna 的 PICO 遥操、1080p 视频和腕部双夹爪
 
-v0.3.0，2026-11-21。适用于已有 Gento Luna 厂家镜像、标定和 Apex 的 Orin。现场操作者已确认左右手柄可控制实体夹爪。[环境与原厂下载](SOURCES.md) · [开发记录与故障定位](HISTORY.md) · [夹爪协议和历次实测](wrist-grippers/README.md)
+v0.4.0，2026-12-01。适用于已有 Gento Luna 厂家镜像、标定和 Apex 的 Orin。[本次 485 改进与实机记录](history/20261201-wrist485.md) · [复测程序](wrist-grippers/verify/teleop-scenario.md) · [环境与原厂下载](SOURCES.md) · [历次开发记录](HISTORY.md)
 
 ## 1. 接线和地址
 
@@ -76,18 +76,18 @@ set -e
 cd ~/luna-vr-release/wrist-grippers
 sha256sum -c apex/factory.sha256
 work=$(mktemp -d "$HOME/luna-vr-build.XXXXXXXX")
-cmake -S verify -B "$work/tests" -DCMAKE_BUILD_TYPE=Release
-cmake --build "$work/tests" --target protocol_test manual_test ros_adapter_test wrist_manual -j2
-ctest --test-dir "$work/tests" -j3 --output-on-failure
 sdk="$HOME/Gento-SDK/SDK_CT040404_SDK040402_260617/SDK/00040402/C_SDK"
 bash apex/build_sdk.sh "$sdk" "$work/sdk" "$HOME/luna-gcc11"
-cmake -S apex -B "$work/sdk/cmake" \
-  "-DCMAKE_CXX_FLAGS=-ffile-prefix-map=$(pwd -P)=/home/nvidia/apex-wrist-recovery.hhe03VYK"
-cmake --build "$work/sdk/cmake" -j2
-echo "2dc21fc7b1e9ab53c83b854d8ecdb23fb041e5c8d8e23e77edad82f36683f6c9  $work/sdk/cmake/libGentoSDK.so" | sha256sum -c -
+cmake -S verify -B "$work/tests" -DCMAKE_BUILD_TYPE=Release \
+  -DGENTO_LIBRARY=/usr/local/lib/libGentoSDK.so \
+  "-DGENTO_WRIST_LIBRARY=$work/sdk/cmake/libGentoSDK.so"
+cmake --build "$work/tests" -j2
+cmake --build "$work/tests" --target wrist_manual inspect_wrist paired_cycles teleop_replay -j2
+ctest --test-dir "$work/tests" -j3 --output-on-failure
+sha256sum "$work/sdk/cmake/libGentoSDK.so" "$work/tests/wrist_manual"
 ```
 
-应看到 5 项测试通过，构建日志出现 `Matched stock SDK code, constant data, initialized data and exported symbol sizes`。最后的路径映射固定 ROS 日志中嵌入的源码路径，可逐字节复现现场库。发布时在 Orin 的独立目录验证了这一结果。三个 ROS 测试使用本地隔离域 93。安装前按正常现场流程退出遥操、释放控制器并停用 Robot、Teleop、Tool。首次安装在同一终端执行。
+应看到 8 项测试通过，构建日志出现 `Matched stock SDK code, constant data, initialized data and exported symbol sizes`。ROS 手势回归使用本地隔离域 93。记录本次产物的 SHA-256 供部署后核对。[现场软件指纹](SOURCES.md)列出实测版本。安装前按现场流程退出遥操、释放控制器并停用 Robot、Teleop、Tool。首次安装在同一终端执行。
 
 ```bash
 sudo bash apex/install.sh "$work/sdk/cmake"
@@ -101,10 +101,10 @@ systemctl cat apex-robot apex-tool
 
 1. 头显连上 `6.6.7.100`，确认跟踪正常。按厂家流程完成机器人准备和 Home，在 Apex 正常启动 Robot、Teleop、Tool 和 Camera。保持手柄靠近当前腕位，侧握同时启用该侧机械臂跟随。
 2. 用 `journalctl -fu apex-robot` 等待左右两条 `passed read-only preflight`。握左侧握并完全松开食指扳机，按过 80% 闭合，松至 20% 张开。右手同样操作。速度和扭矩默认各 60%，张开目标 `0`，闭合目标 `9000`。
-3. 在加载 Apex ROS 环境的终端运行 `ros2 topic echo /info/wrist485_L` 或 `_R`，依次是实测位置、速度、状态字、故障 A、报警 B。日志 `requested` 表示收到手势，`command acknowledged` 表示驱动回执。重复两侧开合并观察实物位置。退出、重进遥操后，先松开扳机再按。
+3. 在加载 Apex ROS 环境的终端运行 `ros2 topic echo /info/wrist485_L` 或 `_R`，依次是实测位置、速度、状态字、故障 A、报警 B。`requested` 记录手势，`start ACK` 记录启动回执，`execution confirmed` 记录位置、速度或端点反馈支持的动作确认。重复两侧开合并观察实物位置。退出、重进遥操后，先松开扳机再按。
 4. 复测视频时记录帧数增量、接收字节增量和采样时长，按 `帧差/秒`、`字节差×8/秒/10^6` 计算。历史 PICO 有线实测 820 帧 / 30.81 秒，26.61 fps、7.55 Mbps。[头显采样](outputs/20261120-pico-usb-native1080.json)
 
-单侧故障立即暂停该侧，在第 3、6、9、12、15 秒只读复查，任一轮健康就恢复接收新手势。第五轮仍失败才锁定该侧。可能仍在运动时先请求停止。仅报警 B 掉落位 `0x1000` 单独出现时继续，其他故障和停止确认继续生效。详见[回读和故障时间线](HISTORY.md)。
+单侧故障会暂停该侧，约 2 秒后开始第一次只读复查。失败后间隔约 2 秒再检查，第五轮仍失败时记录错误并继续复查。恢复后先松开扳机再按。可能仍在运动时先请求停止。仅报警 B 掉落位 `0x1000` 单独出现时继续。[回读和故障时间线](HISTORY.md)
 
 ## 维护和回退
 

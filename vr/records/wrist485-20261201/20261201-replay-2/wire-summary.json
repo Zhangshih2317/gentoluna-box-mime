@@ -1,0 +1,45 @@
+{
+  "observation": {
+    "L": {
+      "counts": {
+        "read": {
+          "ok": 1238
+        },
+        "write_target": {
+          "ok": 47,
+          "short": 1
+        },
+        "start": {
+          "ok": 46
+        },
+        "stop": {}
+      },
+      "read_errors_by_register": {}
+    },
+    "R": {
+      "counts": {
+        "read": {
+          "ok": 1169,
+          "empty": 66
+        },
+        "write_target": {
+          "ok": 44,
+          "empty": 2
+        },
+        "start": {
+          "ok": 44,
+          "empty": 1
+        },
+        "stop": {
+          "ok": 1
+        }
+      },
+      "read_errors_by_register": {
+        "0x0100 empty": 7,
+        "0x0401 empty": 49,
+        "0x0418 empty": 3,
+        "0x0102 empty": 7
+      }
+    }
+  }
+}

@@ -60,6 +60,7 @@ int main(int argc,char **argv) {
         wrist::require(FX_L1_System_Link(6,6,7,190,0)>=0,"could not link controller");
         struct Disconnect { ~Disconnect(){ FX_L1_System_Unlink(); } } disconnect;
         wrist::SharedTerminal bus;
+        bus.retry_live_reads=true;
         const int target=action=="close" ? 9000 : action=="open" ? 0 : -1;
         wrist::run_manual(bus,sides,target,speed,torque,check_session);
         std::cout << "Completed " << action << " " << side << std::endl;

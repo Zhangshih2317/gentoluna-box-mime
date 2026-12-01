@@ -1,0 +1,96 @@
+{
+  "observation": {
+    "L": {
+      "counts": {
+        "read": {
+          "ok": 1326,
+          "empty": 64,
+          "short": 1
+        },
+        "write_target": {
+          "ok": 45,
+          "short": 1
+        },
+        "start": {
+          "ok": 44
+        },
+        "stop": {}
+      },
+      "read_errors_by_register": {
+        "0x0401 empty": 32,
+        "0x0418 empty": 32,
+        "0x0401 short": 1
+      }
+    },
+    "R": {
+      "counts": {
+        "read": {
+          "ok": 1243,
+          "empty": 139
+        },
+        "write_target": {
+          "ok": 41,
+          "empty": 4
+        },
+        "start": {
+          "ok": 42,
+          "empty": 2
+        },
+        "stop": {}
+      },
+      "read_errors_by_register": {
+        "0x0418 empty": 41,
+        "0x0401 empty": 76,
+        "0x0100 empty": 9,
+        "0x0102 empty": 13
+      }
+    }
+  },
+  "pico_online": {
+    "L": {
+      "counts": {
+        "read": {
+          "ok": 776,
+          "empty": 64,
+          "short": 1
+        },
+        "write_target": {
+          "ok": 45,
+          "short": 1
+        },
+        "start": {
+          "ok": 44
+        },
+        "stop": {}
+      },
+      "read_errors_by_register": {
+        "0x0401 empty": 32,
+        "0x0418 empty": 32,
+        "0x0401 short": 1
+      }
+    },
+    "R": {
+      "counts": {
+        "read": {
+          "ok": 729,
+          "empty": 105
+        },
+        "write_target": {
+          "ok": 41,
+          "empty": 4
+        },
+        "start": {
+          "ok": 42,
+          "empty": 2
+        },
+        "stop": {}
+      },
+      "read_errors_by_register": {
+        "0x0401 empty": 53,
+        "0x0100 empty": 9,
+        "0x0418 empty": 30,
+        "0x0102 empty": 13
+      }
+    }
+  }
+}

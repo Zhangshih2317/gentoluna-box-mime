@@ -1,0 +1,430 @@
+{
+  "probe_exit_code": 0,
+  "read_count": 1200,
+  "matched_on_ethernet": [
+    {
+      "side": 0,
+      "wire_requests": 600,
+      "wire_data_packets": 600,
+      "unmatched_requests": 0
+    },
+    {
+      "side": 1,
+      "wire_requests": 600,
+      "wire_data_packets": 580,
+      "unmatched_requests": 0
+    }
+  ],
+  "results": {
+    "ARM0": {
+      "0x401": {
+        "total": 300,
+        "counts": {
+          "ok": 300
+        },
+        "median_sdk_ms": 14.9,
+        "p95_sdk_ms": 16.9,
+        "last_values": [
+          21,
+          0,
+          0
+        ],
+        "abnormal": []
+      },
+      "0x418": {
+        "total": 300,
+        "counts": {
+          "ok": 300
+        },
+        "median_sdk_ms": 14.92,
+        "p95_sdk_ms": 16.91,
+        "last_values": [
+          0,
+          0,
+          0
+        ],
+        "abnormal": []
+      }
+    },
+    "ARM1": {
+      "0x401": {
+        "total": 300,
+        "counts": {
+          "ok": 288,
+          "empty": 12
+        },
+        "median_sdk_ms": 13.79,
+        "p95_sdk_ms": 15.71,
+        "last_values": [
+          21,
+          0,
+          0
+        ],
+        "abnormal": [
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 27,
+            "register": "0x401",
+            "send_ns": 1796088874010482272,
+            "end_ns": 1796088874711952352,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.352,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 57,
+            "register": "0x401",
+            "send_ns": 1796088898830677920,
+            "end_ns": 1796088899532328288,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.541,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 90,
+            "register": "0x401",
+            "send_ns": 1796088925474230304,
+            "end_ns": 1796088926176174016,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.834,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 120,
+            "register": "0x401",
+            "send_ns": 1796088950285527168,
+            "end_ns": 1796088950985769856,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 700.153,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 152,
+            "register": "0x401",
+            "send_ns": 1796088976013672384,
+            "end_ns": 1796088976715378592,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.615,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 153,
+            "register": "0x401",
+            "send_ns": 1796088977618572000,
+            "end_ns": 1796088978320302944,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.633,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 183,
+            "register": "0x401",
+            "send_ns": 1796089001745314240,
+            "end_ns": 1796089002446543520,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.112,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 215,
+            "register": "0x401",
+            "send_ns": 1796089027466679680,
+            "end_ns": 1796089028167672736,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 700.882,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 216,
+            "register": "0x401",
+            "send_ns": 1796089029069083232,
+            "end_ns": 1796089029769658976,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 700.474,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 246,
+            "register": "0x401",
+            "send_ns": 1796089053190694016,
+            "end_ns": 1796089053891812832,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.036,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 278,
+            "register": "0x401",
+            "send_ns": 1796089078915766432,
+            "end_ns": 1796089079617013248,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.163,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 279,
+            "register": "0x401",
+            "send_ns": 1796089080519366208,
+            "end_ns": 1796089081220133120,
+            "request": "010304010003553b",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 700.662,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          }
+        ]
+      },
+      "0x418": {
+        "total": 300,
+        "counts": {
+          "ok": 292,
+          "empty": 8
+        },
+        "median_sdk_ms": 13.65,
+        "p95_sdk_ms": 15.71,
+        "last_values": [
+          0,
+          0,
+          0
+        ],
+        "abnormal": [
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 26,
+            "register": "0x418",
+            "send_ns": 1796088873209474784,
+            "end_ns": 1796088873909931776,
+            "request": "01030418000384fc",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 700.35,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 27,
+            "register": "0x418",
+            "send_ns": 1796088874812521120,
+            "end_ns": 1796088875514349952,
+            "request": "01030418000384fc",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.697,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 89,
+            "register": "0x418",
+            "send_ns": 1796088924673234336,
+            "end_ns": 1796088925373741280,
+            "request": "01030418000384fc",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 700.39,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 90,
+            "register": "0x418",
+            "send_ns": 1796088926276908992,
+            "end_ns": 1796088926978021088,
+            "request": "01030418000384fc",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.006,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 152,
+            "register": "0x418",
+            "send_ns": 1796088976815853760,
+            "end_ns": 1796088977518057632,
+            "request": "01030418000384fc",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 702.063,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 215,
+            "register": "0x418",
+            "send_ns": 1796089028268139744,
+            "end_ns": 1796089028968635904,
+            "request": "01030418000384fc",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 700.384,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 278,
+            "register": "0x418",
+            "send_ns": 1796089079717443392,
+            "end_ns": 1796089080418729824,
+            "request": "01030418000384fc",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 701.182,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          },
+          {
+            "event": "read",
+            "side": 1,
+            "cycle": 279,
+            "register": "0x418",
+            "send_ns": 1796089081320617792,
+            "end_ns": 1796089082023123040,
+            "request": "01030418000384fc",
+            "reply": "",
+            "kind": "empty",
+            "values": null,
+            "elapsed_ms": 702.401,
+            "send_result": 0,
+            "wire_reply": "",
+            "wire_late_reply": "",
+            "wire_round_trip_ms": []
+          }
+        ]
+      }
+    }
+  },
+  "capture_statistics": [
+    "tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 1500 bytes",
+    "2380 packets captured",
+    "2380 packets received by filter",
+    "0 packets dropped by kernel"
+  ]
+}

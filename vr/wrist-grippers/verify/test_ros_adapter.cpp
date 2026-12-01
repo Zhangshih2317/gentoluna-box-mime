@@ -12,13 +12,14 @@ namespace {
 std::mutex sim_mutex;
 std::array<FakeDrive,2> drives;
 std::array<Bytes,2> replies;
-std::array<bool,2> expect_trigger{};
-std::array<unsigned,2> trigger_settles{};
+std::array<unsigned,2> staged_readbacks{};
+// Simulate a complete status reply that arrives while spacing the next request.
+std::optional<Clock::time_point> late_status_due;
 std::array<bool,2> empty_next_status{};
 bool corrupt_next_mode_read = false;
 unsigned mode_replies_corrupted = 0;
 unsigned drop_mode_reads = 0;
-bool drop_motion_status = false;
+unsigned drop_motion_status = 0;
 unsigned drop_stopped_status_reads = 0;
 bool drop_right_stage_ack = false;
 bool truncate_left_stage_ack = false;
@@ -26,6 +27,11 @@ bool discard_left_stage_write = false;
 unsigned left_stage_writes = 0;
 unsigned left_model_reads = 0;
 bool lose_left_start_ack = false, lose_left_stop_ack = false;
+bool drop_next_left_open_ack = false;
+bool discard_next_left_open = false;
+std::array<unsigned,2> start_requests{};
+std::array<unsigned,2> stop_requests{};
+bool discard_next_left_stop=false;
 unsigned right_stage_ack_drops = 0, right_stage_writes = 0;
 bool drop_position = false;
 std::array<unsigned,2> missing_positions{};
@@ -50,8 +56,8 @@ int FX_L1_Terminal_ClearData(FXTerminalType arm) {
     std::lock_guard<std::mutex> lock(sim_mutex);
     auto i = arm_index(arm);
     replies[i].clear();
-    if (expect_trigger[i]) ++trigger_settles[i];
-    expect_trigger[i] = false;
+    if (i==0 && late_status_due && Clock::now()>=*late_status_due)
+        late_status_due.reset();
     return 0;
 }
 
@@ -62,12 +68,29 @@ int FX_L1_Terminal_SetData(FXTerminalType arm, FXChnType channel, unsigned,
     *elapsed = 0;
     auto i = arm_index(arm);
     const auto old_params=drives[i].params;
+    const auto old_drive=drives[i];
+    if (data[1]==6 && data[5]==1) ++start_requests[i];
+    if (data[1]==6 && data[5]==3) ++stop_requests[i];
     replies[i] = drives[i].exchange(Bytes(data, data + len));
+    if (i==0 && data[1]==6 && data[5]==3 && discard_next_left_stop) {
+        drives[i]=old_drive;discard_next_left_stop=false;
+    }
+    if (i==0 && data[1]==6 && data[5]==1 && drives[i].params.at(1)==0 && drop_next_left_open_ack) {
+        replies[i].clear();
+        drop_next_left_open_ack=false;
+        if (discard_next_left_open) {
+            drives[i]=old_drive;
+            discard_next_left_open=false;
+        }
+    }
     if (i==0 && data[1]==6 && data[5]==3 && trace_left_stop) {
         left_stop_time=Clock::now();
         left_checks.clear();
         trace_left_stop=false;
         trace_left_checks=true;
+    }
+    if (i==0 && trace_left_stop && drives[i].moving && data[1]==3 && data[2]==4 && data[3]==1) {
+        replies[i]=with_crc({1,3,6,0,0,0,1,0,0});
     }
     if (i==0 && data[1]==3 && data[2]==1 && data[3]==0 && trace_left_checks) {
         left_checks.push_back(Clock::now());
@@ -116,8 +139,8 @@ int FX_L1_Terminal_SetData(FXTerminalType arm, FXChnType channel, unsigned,
     }
     if (i==1 && data[1]==3 && data[2]==4 && data[3]==1) {
         if (drives[i].moving && drop_motion_status) {
-            replies[i].clear();
-            drop_motion_status=false;
+            replies[i]=with_crc({1,3,6,0,0,0,1,0,0});
+            --drop_motion_status;
         } else if (!drives[i].moving && drives[i].stops && drop_stopped_status_reads) {
             replies[i].clear();
             --drop_stopped_status_reads;
@@ -132,13 +155,21 @@ int FX_L1_Terminal_SetData(FXTerminalType arm, FXChnType channel, unsigned,
         replies[i].clear();
         empty_next_status[i]=false;
     }
-    expect_trigger[i] = data[1] == 3 && data[2] == 1 && data[3] == 2;
+    if (data[1]==3 && data[2]==1 && data[3]==2) ++staged_readbacks[i];
     return 0;
 }
 
 int FX_L1_Terminal_GetData(FXTerminalType arm, unsigned, FXChnType *channel,
                            unsigned char data[64], unsigned *elapsed) {
     std::lock_guard<std::mutex> lock(sim_mutex);
+    if (arm==FX_TERMINAL_ARM0 && late_status_due && Clock::now()>=*late_status_due) {
+        const auto previous=with_crc({1,3,6,0,21,0,0,0,0});
+        std::copy(previous.begin(),previous.end(),data);
+        late_status_due.reset();
+        *channel=FX_CHN_485A;
+        *elapsed=0;
+        return static_cast<int>(previous.size());
+    }
     auto &reply = replies[arm_index(arm)];
     if (reply.empty()) return FUNC_RET_OPERATION_TIMEOUT;
     *channel = FX_CHN_485A;
@@ -234,16 +265,23 @@ void verify() {
     input.dwell(600ms);
     {
         std::lock_guard<std::mutex> lock(sim_mutex);
-        drop_mode_reads=3;
+        drop_mode_reads=100;
     }
     input.value[0]=1;
     input.until("three missing mode replies before start",[]{
-        std::lock_guard<std::mutex> lock(sim_mutex); return drop_mode_reads==0;
+        std::lock_guard<std::mutex> lock(sim_mutex); return drop_mode_reads<=97;
     });
     input.dwell(4900ms);
     require(snapshot(0).starts==0,"held press replayed after missing mode reads");
+    input.grip[0]=false;
     input.value[0]=0;
     input.dwell(500ms);
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        drop_mode_reads=0;
+    }
+    input.grip[0]=true;
+    input.dwell(350ms);
     {
         std::lock_guard<std::mutex> lock(sim_mutex);
         empty_next_status[0]=true;
@@ -322,8 +360,7 @@ void verify() {
         return snapshot(1).starts==3 && input.position[1]==9000;
     });
 
-    // Release the side grip specifically inside the last 100 ms clear-to-send
-    // interval. No ambiguous write has happened at this point.
+    // Release the side grip after parameter readback, before the start write.
     input.value[1]=0;
     input.until("right opened for cancellation test", [&]{
         return snapshot(1).starts==4 && input.position[1]==0;
@@ -331,12 +368,12 @@ void verify() {
     unsigned baseline;
     {
         std::lock_guard<std::mutex> lock(sim_mutex);
-        baseline=trigger_settles[1];
+        baseline=staged_readbacks[1];
     }
     input.value[1]=1;
     input.until("right prepared target, trigger pending", [&]{
         std::lock_guard<std::mutex> lock(sim_mutex);
-        return trigger_settles[1]>baseline;
+        return staged_readbacks[1]>baseline;
     });
     input.grip[1]=false;
     input.dwell(900ms);
@@ -351,7 +388,7 @@ void verify() {
     {
         std::lock_guard<std::mutex> lock(sim_mutex);
         drives[1].hold_motion=true;
-        drop_motion_status=true;
+        drop_motion_status=2;
         drop_stopped_status_reads=1;
     }
     input.value[1]=0;
@@ -381,7 +418,7 @@ void verify() {
     {
         std::lock_guard<std::mutex> lock(sim_mutex);
         drives[1].hold_motion=true;
-        drop_motion_status=true;
+        drop_motion_status=2;
     }
     input.value[1]=1;
     input.until("new simulated motion before sustained loss",[]{return snapshot(1).moving;});
@@ -400,6 +437,7 @@ void verify() {
     }
     input.value[1]=0;
     input.dwell(700ms);
+
     input.value[1]=1;
     input.dwell(1400ms);
     require(snapshot(1).starts==before_sustained_loss.starts &&
@@ -431,11 +469,11 @@ void verify_missing_start_ack() {
         std::lock_guard<std::mutex> lock(sim_mutex);
         require(left_checks.empty(),"first recovery check occurred too early");
     }
-    input.dwell(4000ms);
+    input.dwell(2550ms);
     {
         std::lock_guard<std::mutex> lock(sim_mutex);
-        require(left_checks.size()==1 && left_checks.front()-left_stop_time>=2850ms &&
-                left_checks.front()-left_stop_time<3600ms,"wrong first check schedule");
+        require(left_checks.size()==1 && left_checks.front()-left_stop_time>=1850ms &&
+                left_checks.front()-left_stop_time<2600ms,"wrong first check schedule");
         trace_left_checks=false;
     }
     require(snapshot(0).starts==1 && !snapshot(0).moving,"held input repeated an ambiguous start");
@@ -460,7 +498,7 @@ void verify_missing_start_ack() {
         std::lock_guard<std::mutex> lock(sim_mutex);
         for (unsigned k=0;k<left_checks.size();++k) {
             const auto elapsed=left_checks[k]-left_stop_time;
-            require(elapsed>=3s*(k+1)-150ms && elapsed<3s*(k+1)+600ms,"bad recovery round cadence");
+            require(elapsed>=2s*(k+1)-150ms && elapsed<2s*(k+1)+600ms,"bad recovery round cadence");
         }
         require(drives[0].starts==2 && drives[0].stops==2,"held trigger replayed during recovery");
         trace_left_checks=false;
@@ -475,16 +513,26 @@ void verify_missing_start_ack() {
     input.until("five consecutive bad rounds observed",[]{
         std::lock_guard<std::mutex> lock(sim_mutex);return left_checks.size()==5;
     },17s);
-    input.dwell(3400ms);
+    input.dwell(800ms);
     input.value={0,1};
-    input.until("peer responds with left latched",[]{return snapshot(1).starts==3;});
+    input.until("peer responds while left is suspended",[]{return snapshot(1).starts==3;});
     input.value[0]=1;
     input.dwell(1300ms);
     {
         std::lock_guard<std::mutex> lock(sim_mutex);
-        require(left_checks.size()==5 && drives[0].starts==3 && drives[0].stops==3,
-                "fifth failed check did not latch just the affected wrist");
+        require(left_checks.size()>=5 && drives[0].starts==3 && drives[0].stops==3,
+                "fifth failure did not keep the affected wrist suspended");
     }
+    input.until("sixth read-only recovery check reached",[]{
+        std::lock_guard<std::mutex> lock(sim_mutex); return left_checks.size()>=6;
+    },12s);
+    input.dwell(600ms);
+    require(snapshot(0).starts==3 && snapshot(0).stops==3,
+            "held input replayed after recovery beyond five failures");
+    input.value[0]=0;
+    input.dwell(500ms);
+    input.value[0]=1;
+    input.until("fresh gesture accepted after sixth check",[]{return snapshot(0).starts==4;});
     adapter.stop();
 }
 }
@@ -521,6 +569,176 @@ void verify_trigger_without_position() {
     adapter.stop();
 }
 
+void verify_release_reliability() {
+    auto owner=std::make_shared<rclcpp::Node>("release_owner","/release_test_"+std::to_string(getpid()));
+    Input input(owner); input.value={0,0};
+    Adapter adapter(*owner,true);
+    input.until("release test preflight",[&]{return input.position[0]==4200 && input.position[1]==4200;});
+    input.dwell(350ms);
+    auto close_left=[&] {
+        input.value[0]=1;
+        input.until("left closed before release fault injection",[&]{return input.position[0]==9000;});
+        input.dwell(300ms);
+    };
+    close_left();
+    unsigned requests;
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        requests=start_requests[0]; drop_next_left_open_ack=true;
+    }
+    input.value[0]=0;
+    input.until("lost opening ACK verified at open endpoint without a second gesture",[&]{return input.position[0]==0;});
+    input.dwell(900ms);
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        require(start_requests[0]==requests+1,"already executed opening was sent twice");
+    }
+    close_left();
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        requests=start_requests[0]; drop_next_left_open_ack=true; discard_next_left_open=true;
+    }
+    input.value[0]=0;
+    input.until("lost opening write retried after verified stationary feedback",[&]{return input.position[0]==0;});
+    input.dwell(900ms);
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        require(start_requests[0]==requests+2,"opening retry was absent or unbounded");
+    }
+    close_left();
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex); empty_next_status[0]=true;
+    }
+    input.until("single missing live status reply injected",[]{
+        std::lock_guard<std::mutex> lock(sim_mutex);return !empty_next_status[0];
+    });
+    input.dwell(900ms);
+    input.value[0]=0;
+    input.until("release gesture preserved through transient status loss",[&]{return input.position[0]==0;});
+
+    // Reverse a moving close while its stop ACK is lost. Two consistent,
+    // fault-free stationary feedback samples must precede the opening.
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);drives[0].hold_motion=true;
+    }
+    input.value[0]=1;
+    input.until("close moving before missing stop ACK",[]{return snapshot(0).moving;});
+    unsigned stops=snapshot(0).stops;
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        drives[0].hold_motion=false;lose_left_stop_ack=true;
+        requests=start_requests[0];
+    }
+    input.value[0]=0;
+    input.until("missing stop ACK confirmed before opening without regrip",[&]{
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        return start_requests[0]==requests+1 && drives[0].position==0 && !drives[0].moving;
+    });
+    require(snapshot(0).stops==stops+1,"missing stop ACK caused duplicate stop writes");
+    input.dwell(700ms);
+
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);drives[0].hold_motion=true;
+    }
+    input.value[0]=1;
+    input.until("close moving before lost stop write",[]{return snapshot(0).moving;});
+    unsigned stop_writes;
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        drives[0].hold_motion=false;lose_left_stop_ack=true;discard_next_left_stop=true;
+        requests=start_requests[0];stop_writes=stop_requests[0];
+    }
+    input.value[0]=0;
+    input.until("lost stop write retried only after verified moving feedback",[&]{
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        return start_requests[0]==requests+1 && drives[0].position==0 && !drives[0].moving;
+    });
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        require(stop_requests[0]==stop_writes+2,"stop retry was absent or unbounded");
+    }
+    input.dwell(700ms);
+
+    // A moving opening with a missing ACK must never be blindly restarted.
+    close_left();
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        drives[0].hold_motion=true;drop_next_left_open_ack=true;requests=start_requests[0];
+    }
+    input.value[0]=0;
+    input.until("opening moving despite lost ACK",[]{return snapshot(0).moving;});
+    input.dwell(1700ms);
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        require(start_requests[0]==requests+1 && drives[0].moving,
+                "lost opening ACK restarted or falsely stopped a verified moving drive");
+    }
+    stops=snapshot(0).stops;
+    input.grip[0]=false;
+    input.until("side grip release still stops verified opening",[&]{return snapshot(0).stops==stops+1 && !snapshot(0).moving;});
+    input.grip[0]=true;
+    input.dwell(1200ms);
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        require(start_requests[0]==requests+1,"neutral regrip replayed an opening");
+        drives[0].hold_motion=false;
+    }
+    close_left();
+
+    // Cancel during the ACK wait after a lost write. Recovery must not retain
+    // an opening across a released enable, even when the drive stayed closed.
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        requests=start_requests[0];drop_next_left_open_ack=true;discard_next_left_open=true;
+    }
+    input.value[0]=0;
+    input.until("opening write loss injected before cancellation",[]{
+        std::lock_guard<std::mutex> lock(sim_mutex);return !drop_next_left_open_ack;
+    });
+    input.grip[0]=false;
+    input.dwell(2200ms);
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        require(start_requests[0]==requests+1 && drives[0].position==9000,
+                "released side grip allowed an opening retry");
+    }
+    input.grip[0]=true;
+    input.dwell(900ms);
+    require(snapshot(0).position==9000,"regrip neutral sample opened a held object");
+    input.value[0]=1;input.dwell(900ms);input.value[0]=0;
+    input.until("fresh gesture works after cancelled opening",[&]{return input.position[0]==0;});
+    input.dwell(500ms);close_left();
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        requests=start_requests[0];drop_next_left_open_ack=true;discard_next_left_open=true;
+    }
+    input.value[0]=0;
+    input.until("first opening write loss injected",[]{
+        std::lock_guard<std::mutex> lock(sim_mutex);return !drop_next_left_open_ack;
+    });
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        drop_next_left_open_ack=true;discard_next_left_open=true;
+    }
+    input.until("second opening write loss injected",[]{
+        std::lock_guard<std::mutex> lock(sim_mutex);return !drop_next_left_open_ack;
+    });
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        drop_next_left_open_ack=true;discard_next_left_open=true;
+    }
+    input.until("third opening write loss injected",[]{
+        std::lock_guard<std::mutex> lock(sim_mutex);return !drop_next_left_open_ack;
+    });
+    input.dwell(4000ms);
+    {
+        std::lock_guard<std::mutex> lock(sim_mutex);
+        require(start_requests[0]==requests+3 && drives[0].position==9000,
+                "persistent loss repeated an opening or replayed it during recovery");
+    }
+    adapter.stop();
+}
+
 int main(int argc,char **argv) {
     auto env=[](const char *name){
         auto *value=std::getenv(name);
@@ -529,8 +747,18 @@ int main(int argc,char **argv) {
     require(env("ROS_DOMAIN_ID")=="93" && env("ROS_LOCALHOST_ONLY")=="1","use isolated test domain");
     rclcpp::init(argc,argv);
     try {
-        if (argc==2 && std::string(argv[1])=="--no-position") verify_trigger_without_position();
+        if (argc==2 && std::string(argv[1])=="--late-reply") {
+            SharedTerminal bus;
+            Motor<SharedTerminal> motor(bus,0);
+            drives[0].position=4200;
+            late_status_due=Clock::now()+50ms;
+            // Both status and position return three words, with identical RTU headers.
+            require(motor.read(0x0418,3)==Words{0,4200,0},
+                    "accepted stale status as position after the pacing interval");
+        }
+        else if (argc==2 && std::string(argv[1])=="--no-position") verify_trigger_without_position();
         else if (argc==2 && std::string(argv[1])=="--recovery") verify_missing_start_ack();
+        else if (argc==2 && std::string(argv[1])=="--release-reliability") verify_release_reliability();
         else verify();
     }
     catch (const std::exception &error) {

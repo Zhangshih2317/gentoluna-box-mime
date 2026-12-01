@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <functional>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -41,6 +42,10 @@ struct EmptyRegisterReply : RegisterTransportError {
 };
 
 struct MissingStartAck : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
+
+struct MissingStopAck : std::runtime_error {
     using std::runtime_error::runtime_error;
 };
 
@@ -131,10 +136,10 @@ template<class Exchange> class Motor {
         const bool damaged=reply.size()<5 || crc(reply)!=0;
         // Only the non-actuating parameter write has an independent six-word readback.
         if (verify_stage_by_readback && damaged) return {};
-        if (reply.empty() && frame[1]==6 && frame[2]==1 && frame[3]==8) {
+        if (damaged && frame[1]==6 && frame[2]==1 && frame[3]==8) {
             if (frame[5]==1)
-                throw MissingStartAck(transaction_error(side,frame,0,"start acknowledgement missing"));
-            throw std::runtime_error(transaction_error(side,frame,0,"stop acknowledgement missing"));
+                throw MissingStartAck(transaction_error(side,frame,reply.size(),"start acknowledgement missing or damaged"));
+            throw MissingStopAck(transaction_error(side,frame,reply.size(),"stop acknowledgement missing or damaged"));
         }
         if (reply.empty() && frame[1]==3)
             throw EmptyRegisterReply(transaction_error(side,frame,0,"empty wrist register reply"));
@@ -197,14 +202,28 @@ public:
     void check_mode() {
         require(read(0x0100,2) == Words{1,0}, "drive not enabled in absolute position mode");
     }
-    void prepare(int target, int speed=minimum_motion_percent, int torque=minimum_motion_percent,
-                 bool require_position=true) {
+    std::optional<Feedback> prepare(int target, int speed=minimum_motion_percent, int torque=minimum_motion_percent,
+                 bool require_position=true, const std::function<void()> &check_request={}) {
         require(target == 0 || target == 9000, "invalid target");
         require(speed >= minimum_motion_percent && speed <= 100, "speed must be 60..100 percent");
         require(torque >= minimum_motion_percent && torque <= 100, "torque must be 60..100 percent");
-        check_mode();
-        if (require_position) feedback().check();
-        else checked_status();
+        const auto expires=Clock::now()+12s;
+        auto read_setup=[&](auto read) {
+            for (;;) {
+                if (check_request) check_request();
+                try { return read(); }
+                catch (const RegisterTransportError &) {
+                    if (!check_request || Clock::now()>=expires) throw;
+                }
+            }
+        };
+        read_setup([&]{check_mode();});
+        auto initial=read_setup([&]() -> std::optional<Feedback> {
+            if (require_position) return feedback();
+            uint16_t status{};
+            return observe(status);
+        });
+        if (initial) initial->check();
         Words params{0, static_cast<uint16_t>(target), static_cast<uint16_t>(speed),
                      static_cast<uint16_t>(torque), 60, 60};
         Bytes frame{1,16,1,2,0,6,12};
@@ -212,14 +231,20 @@ public:
         const auto reply = request(frame,8,true);
         if (!reply.empty())
             require(std::equal(reply.begin(),reply.begin()+6,frame.begin()), "target acknowledgement mismatch");
-        const auto applied = read(0x0102,6);
+        const auto applied = read_setup([&]{return read(0x0102,6);});
         if (reply.empty() && applied!=params)
             throw RegisterTransportError(transaction_error(side,frame,0,"unacknowledged target failed readback"));
         require(applied == params, "target readback mismatch");
+        return initial;
     }
     void command(bool stop) {
         Bytes frame{1,6,1,8,0,static_cast<uint8_t>(stop ? 3 : 1)};
         require(request(frame,8) == with_crc(frame), "trigger or stop acknowledgement mismatch");
+    }
+    void verify_prepared_target(int target, int speed=minimum_motion_percent, int torque=minimum_motion_percent) {
+        require(read(0x0102,6)==Words({0,static_cast<uint16_t>(target),
+                    static_cast<uint16_t>(speed),static_cast<uint16_t>(torque),60,60}),
+                "prepared target changed during acknowledgement verification");
     }
 };
 }

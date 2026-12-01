@@ -10,11 +10,16 @@ struct ManualBus {
     std::function<void()> before_start;
     bool retry_idle_reads=false;
     bool lose_second_ack=false, alarm_after_start=false;
+    unsigned ignored_starts=0, start_requests=0;
     unsigned exchanges=0;
     Bytes operator()(int side, const Bytes &frame, size_t) {
         ++exchanges;
         const bool start=frame[1]==6 && frame[5]==1;
-        if (start) before_start();
+        if (start) {
+            before_start();
+            ++start_requests;
+            if (ignored_starts) { --ignored_starts; return frame; }
+        }
         auto reply=drives[side].exchange(frame);
         if (start && side==1 && lose_second_ack) return {};
         if (start && alarm_after_start) drives[side].alarm=0x1004;
@@ -60,7 +65,38 @@ int main() {
     for(auto &d:bus.drives) assert(d.alarm==0x1004 && d.starts==1 && d.stops==1);
     bus={};
     bus.lose_second_ack=true;
-    rejected([&]{run({0,1},9000);});
-    for(auto &d:bus.drives) assert(d.starts==1 && d.stops==1);
+    run({0,1},9000);
+    for(auto &d:bus.drives) assert(d.position==9000 && d.starts==1 && d.stops==0);
+    for (int target : {0,9000}) {
+        const Feedback initial{4200,0,5,0,0};
+        MotionPulse p;
+        p.begin(target,initial);
+        p.pulses=1;
+        p.last_start=Clock::now()-1s;
+        assert(p.observe(initial,Clock::now())==MotionResult::waiting);
+        p.unknown();
+        assert(p.observe(initial,Clock::now())==MotionResult::waiting);
+        assert(p.observe(initial,Clock::now())==MotionResult::retry);
+        assert(p.observe({target==0?3500:6000,18,0,0,0},Clock::now())==MotionResult::moving);
+        auto intermediate=initial;
+        intermediate.position=target==0?3000:7200;
+        p.observe(intermediate,Clock::now());
+        assert(p.observe(intermediate,Clock::now())==MotionResult::moved_and_stopped);
+    }
+    MotionPulse p;
+    p.begin(9000,Feedback{0,0,5,0,0});
+    assert(p.observe({8900,0,4,0,0},Clock::now())==MotionResult::reached);
+    p.begin(9000,Feedback{0,0,5,0,0});
+    assert(p.observe({8899,0,4,0,0},Clock::now())!=MotionResult::reached);
+    for (int target : {0,9000}) {
+        bus={};
+        bus.ignored_starts=1;
+        run({0},target);
+        assert(bus.start_requests==2 && bus.drives[0].starts==1 && bus.drives[0].position==target);
+    }
+    bus={};
+    bus.ignored_starts=20;
+    rejected([&]{run({0},9000);});
+    assert(bus.start_requests==3 && bus.drives[0].stops==1);
     std::cout<<"PASS manual selection, limits, drop alarm, mixed alarms, readback and lost ACK\n";
 }

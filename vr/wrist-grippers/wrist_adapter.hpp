@@ -1,6 +1,7 @@
 #pragma once
 
 #include "wrist_protocol.hpp"
+#include "motion_pulse.hpp"
 #include "L1Robot.h"
 #include <rclcpp/rclcpp.hpp>
 #include <std_msgs/msg/bool.hpp>
@@ -28,15 +29,25 @@ struct SharedTerminal {
     std::function<void()> before_start;
     bool retry_idle_reads = false;
     bool retry_quiet_reads = false;
+    bool retry_live_reads = false;
     unsigned retried_empty_reads = 0;
+    // A complete matching reply leaves no ambiguous transaction pending. Only
+    // subsequent reads can use the short local RX-clear settling interval.
+    bool previous_reply_complete = false;
 
     Bytes operator()(int side, const Bytes &request, std::size_t expected) {
-        if ((!retry_idle_reads && !retry_quiet_reads) || request.at(1) != 3)
+        if ((!retry_idle_reads && !retry_quiet_reads && !retry_live_reads) || request.at(1) != 3)
             return exchange_once(side, request, expected);
-        const unsigned attempts = retry_idle_reads ? 5 : 3;
+        const bool live = retry_live_reads && !retry_idle_reads && !retry_quiet_reads;
+        const bool quiet = retry_quiet_reads && !retry_idle_reads;
+        const unsigned attempts = retry_idle_reads ? 5 : (live ? 2 : 3);
         for (unsigned attempt = 1; ; ++attempt) {
-            if (retry_idle_reads || attempt > 1) std::this_thread::sleep_for(150ms);
-            auto reply = exchange_once(side, request, expected);
+            if (!live && !quiet && (retry_idle_reads || attempt > 1)) std::this_thread::sleep_for(150ms);
+            // Idle/preparation reads tolerate two lost replies without resetting
+            // an otherwise healthy gesture. Three reads remain within the old
+            // ~700 ms live budget. Moving supervision retains two attempts.
+            // Writes, physical speed/torque and the recovery interlocks are unchanged.
+            auto reply = exchange_once(side, request, expected, quiet ? 150ms : live ? 250ms : 700ms);
             // An intact exception or an unexpected device/function goes to the protocol checker.
             if (attempt == attempts || (reply.size() >= 5 && crc(reply) == 0)) return reply;
             if (reply.empty()) ++retried_empty_reads;
@@ -49,15 +60,24 @@ private:
         std::lock_guard<std::mutex> lock(*sdk_mutex);
         return call();
     }
-    Bytes exchange_once(int side, const Bytes &request, std::size_t expected) {
+    Bytes exchange_once(int side, const Bytes &request, std::size_t expected,
+                        std::chrono::milliseconds receive_timeout=700ms) {
         const auto arm = side == 0 ? FX_TERMINAL_ARM0 : FX_TERMINAL_ARM1;
         std::array<unsigned char,64> wire{};
         require(request.size() <= wire.size(), "oversize wrist request");
         std::copy(request.begin(), request.end(), wire.begin());
-        require(sdk([&]{return FX_L1_Terminal_ClearData(arm);}) == 0, "terminal clear failed");
-        std::this_thread::sleep_for(100ms);
+        const bool fast_read = request.at(1)==3 && previous_reply_complete &&
+                               retry_quiet_reads && !retry_idle_reads;
+        previous_reply_complete=false;
+        // ClearData empties a local SDK RX queue, not a drive configuration.
+        // Keep the original fence for writes, startup, moving supervision and
+        // ambiguous replies. Only idle/preparation reads use the short fence.
+        // The captured healthy wire RTT is 11-15 ms; a clean read needs only
+        // the 10 ms inter-request quiet interval, not another fixed 100 ms.
+        std::this_thread::sleep_for(fast_read ? 10ms : 100ms);
         unsigned stamp = 0;
         require(sdk([&]{
+            require(FX_L1_Terminal_ClearData(arm) == 0, "terminal clear failed");
             if (request.size()==8 && request[1]==6 && request[2]==1 && request[3]==8 &&
                 request[4]==0 && request[5]==1) {
                 require(static_cast<bool>(before_start), "missing drive trigger interlock");
@@ -66,18 +86,22 @@ private:
             return FX_L1_Terminal_SetData(arm, FX_CHN_485A, 250, wire.data(),request.size(),&stamp);
         }) == 0, "terminal send failed");
         Bytes reply;
-        auto deadline = Clock::now() + 700ms;
+        auto deadline = Clock::now() + receive_timeout;
         while (Clock::now() < deadline) {
             FXChnType channel = FX_CHN_485A;
-            int n = sdk([&]{return api.receive(arm,sdk_mutex ? 5 : 30,&channel,wire.data(),&stamp);});
+            // Do not hold the shared SDK mutex through a blocking poll on one
+            // wrist while the other wrist has a complete reply waiting.
+            int n = sdk([&]{return api.receive(arm,sdk_mutex ? 0 : 30,&channel,wire.data(),&stamp);});
             if (n == FUNC_RET_OPERATION_TIMEOUT || n == 0) {
-                if (sdk_mutex) std::this_thread::sleep_for(1ms);
+                if (sdk_mutex) std::this_thread::sleep_for(2ms);
                 continue;
             }
             require(n > 0 && n <= 64 && channel == FX_CHN_485A, "unexpected wrist channel or receive error");
             reply.insert(reply.end(), wire.begin(), wire.begin()+n);
             if (reply.size() >= expected || (reply.size() >= 5 && (reply[1] & 0x80))) break;
         }
+        previous_reply_complete = reply.size()==expected && reply.size()>=5 &&
+            reply[0]==request[0] && reply[1]==request[1] && crc(reply)==0;
         return reply;
     }
 };
@@ -134,15 +158,28 @@ class Adapter {
         bus.api=api;
         bus.sdk_mutex=&sdk_mutex;
         Motor<SharedTerminal> motor(bus,i);
-        bool inspected=false, moving=false, stop_sent=false;
+        bool inspected=false, moving=false, stop_sent=false, stop_ack_missing=false;
         int target=0;
         uint64_t handled=0;
-        Clock::time_point deadline{}, next_poll{};
+        MotionPulse pulse;
+        Clock::time_point next_poll{};
         auto send_stop = [&] {
             bus.retry_quiet_reads=false;
             if (stop_sent) return;
             stop_sent=true;
-            motor.command(true);
+            try { motor.command(true); }
+            catch (const MissingStopAck &) {
+                stop_ack_missing=true;
+                RCLCPP_WARN(node.get_logger(),"ARM%d stop ACK unavailable; verifying stationary feedback",i);
+                const auto actual=motor.feedback();
+                publish(i,actual); actual.check();
+                if (!actual.stationary()) {
+                    require(actual.speed!=0 && !(actual.status&4),"ambiguous feedback after missing stop ACK");
+                    RCLCPP_WARN(node.get_logger(),"ARM%d still moving after unconfirmed stop; retrying stop once",i);
+                    try { motor.command(true); }
+                    catch (const MissingStopAck &) { /* Stationary readback remains mandatory. */ }
+                }
+            }
         };
         auto stationary = [&] {
             const auto f=motor.feedback();
@@ -155,7 +192,7 @@ class Adapter {
             const auto end=Clock::now()+2s;
             bool previous_zero_speed=false;
             do {
-                if (reversing) {
+                if (reversing && !stop_ack_missing) {
                     const bool zero_speed=(motor.checked_status()[0]&4)!=0;
                     if (zero_speed && previous_zero_speed) {moving=false; return;}
                     previous_zero_speed=zero_speed;
@@ -164,7 +201,14 @@ class Adapter {
                     publish(i,f);
                     f.check();
                     if (f.stationary()) {
+                        if (stop_ack_missing) {
+                            const auto second=motor.feedback();
+                            publish(i,second);
+                            second.check();
+                            if (!second.stationary() || second.position!=f.position) continue;
+                        }
                         moving=false;
+                        stop_ack_missing=false;
                         RCLCPP_INFO(node.get_logger(),"ARM%d stopped at position %d",i,f.position);
                         return;
                     }
@@ -182,7 +226,8 @@ class Adapter {
                     RCLCPP_INFO(node.get_logger(),"CTAG ARM%d/485A passed read-only preflight",i);
                 }
                 bus.retry_idle_reads=!actuate;
-                bus.retry_quiet_reads=false;
+                bus.retry_quiet_reads=actuate && !moving;
+                bus.retry_live_reads=actuate;
                 const auto action=intent(i);
                 if (moving && (action.target<0 || action.target!=target)) {
                     send_stop();
@@ -190,53 +235,75 @@ class Adapter {
                 }
                 if (action.target>=0 && action.revision!=handled) {
                     bus.retry_quiet_reads=!moving;
-                    motor.prepare(action.target,minimum_motion_percent,minimum_motion_percent,false);
-                    bus.retry_quiet_reads=false;
-                    handled=action.revision;
-                    bus.before_start=[&,action] {
+                    auto check_gesture=[&,action] {
                         auto current=intent(i);
                         if (current.revision!=action.revision || current.target!=action.target ||
                             (tool_active && !tool_active()))
                             throw CancelledBeforeStart{};
+                    };
+                    auto initial=motor.prepare(action.target,minimum_motion_percent,minimum_motion_percent,false,check_gesture);
+                    pulse.begin(action.target,initial);
+                    bus.retry_quiet_reads=false;
+                    handled=action.revision;
+                    bus.before_start=[&,action,check_gesture] {
+                        check_gesture();
                         moving=true;
                         stop_sent=false;
+                        stop_ack_missing=false;
                         target=action.target;
-                        deadline=Clock::now()+12s;
+                        pulse.check_time();
                     };
-                    motor.command(false);
-                    RCLCPP_INFO(node.get_logger(),"ARM%d %s command acknowledged (target %d)",i,
-                                target==0?"open":"close",target);
-                    bus.before_start={};
+                    const bool ack=pulse.start(motor);
+                    RCLCPP_INFO(node.get_logger(),"ARM%d target %d start ACK %s; observing motion",
+                                i,target,ack?"received":"missing");
                 } else if (moving || Clock::now()>=next_poll) {
                     next_poll=Clock::now()+800ms;
                     uint16_t status=0;
-                    const auto f=motor.observe(status);
+                    std::optional<Feedback> f;
+                    try { f=motor.observe(status); }
+                    catch (const RegisterTransportError &) {
+                        if (!moving) throw;
+                        pulse.unknown();
+                    }
                     if (f) {
                         publish(i,*f);
                         f->check();
-                        if (moving && f->stationary() && (f->status&1) && std::abs(f->position-target)<=20)
-                            moving=false;
-                    } else if (moving && (status&5)==5 && (motor.checked_status()[0]&5)==5) {
-                        moving=false;
+                        if (moving) {
+                            const bool seen=pulse.progressed;
+                            const auto result=pulse.observe(*f,Clock::now());
+                            if (!seen && pulse.progressed)
+                                RCLCPP_INFO(node.get_logger(),"ARM%d target %d execution confirmed at %d, speed %d",i,target,f->position,f->speed);
+                            if (result==MotionResult::retry && pulse.retry_if_still_idle(motor,60,60))
+                                RCLCPP_INFO(node.get_logger(),"ARM%d stationary at origin; start pulse %u",i,pulse.pulses);
+                            if (result==MotionResult::reached || result==MotionResult::moved_and_stopped) {
+                                moving=false;
+                                RCLCPP_INFO(node.get_logger(),"ARM%d %s at %d",i,
+                                    result==MotionResult::reached?"reached target":"moved and stopped before endpoint",f->position);
+                            }
+                        }
+                    } else if (moving) {
+                        pulse.unknown();
                     }
-                    if (moving) require(Clock::now()<deadline,"wrist motion supervision timed out");
+                    if (moving) pulse.check_time();
                 }
             } catch (const CancelledBeforeStart &) {
                 bus.before_start={};
             } catch (const std::exception &error) {
-                const auto since=Clock::now();
+                const auto recovery_interval=2s;
+                auto next_check=Clock::now()+recovery_interval;
                 set_ready(i,false);
                 bus.before_start={};
                 bus.retry_idle_reads=bus.retry_quiet_reads=false;
-                RCLCPP_WARN(node.get_logger(),"ARM%d suspended: %s; first check in 3s",i,error.what());
+                bus.retry_live_reads=false;
+                RCLCPP_WARN(node.get_logger(),"ARM%d suspended: %s; first check in 2s",i,error.what());
                 if (moving) {
                     try { send_stop(); }
                     catch (const std::exception &e) { RCLCPP_ERROR(node.get_logger(),"ARM%d stop: %s",i,e.what()); }
                 }
-                for (int round=1; round<=5; ++round) {
+                for (uint64_t round=1; running && rclcpp::ok(); ++round) {
                     {
                         std::unique_lock<std::mutex> lock(mutex);
-                        wake.wait_until(lock,since+round*3s,[&]{return !running.load();});
+                        wake.wait_until(lock,next_check,[&]{return !running.load();});
                     }
                     if (!running || !rclcpp::ok()) break;
                     try {
@@ -251,15 +318,17 @@ class Adapter {
                         }
                         moving=false;
                         set_ready(i,true);
-                        RCLCPP_INFO(node.get_logger(),"ARM%d recovered on check %d/5; fresh gesture required",i,round);
+                        RCLCPP_INFO(node.get_logger(),"ARM%d recovered on check %llu; fresh gesture required",i,
+                                    static_cast<unsigned long long>(round));
                         break;
                     } catch (const std::exception &e) {
-                        RCLCPP_WARN(node.get_logger(),"ARM%d check %d/5 failed: %s",i,round,e.what());
+                        RCLCPP_WARN(node.get_logger(),"ARM%d check %llu failed: %s",i,
+                                    static_cast<unsigned long long>(round),e.what());
                         if (round==5) {
-                            RCLCPP_ERROR(node.get_logger(),"ARM%d latched off after five failed checks; %s",i,
+                            RCLCPP_ERROR(node.get_logger(),"ARM%d still suspended after five failed checks; %s; retrying in 2s",i,
                                          moving?"stop not confirmed":"commands inhibited");
-                            return;
                         }
+                        next_check=Clock::now()+recovery_interval;
                     }
                 }
             }

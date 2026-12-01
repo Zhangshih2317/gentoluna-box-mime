@@ -1,0 +1,65 @@
+{
+  "requested_cycles_per_side": 5,
+  "actions_completed": {
+    "left": 10,
+    "right": 10
+  },
+  "results": {
+    "0": {
+      "target": {
+        "ok": 10
+      },
+      "start": {
+        "ok": 10
+      },
+      "stop": {},
+      "read": {
+        "ok": 220
+      }
+    },
+    "1": {
+      "target": {
+        "ok": 10
+      },
+      "start": {
+        "ok": 10
+      },
+      "stop": {},
+      "read": {
+        "ok": 224,
+        "empty": 16
+      }
+    }
+  },
+  "reads_in_action_windows": {
+    "0": {
+      "ok": 190
+    },
+    "1": {
+      "ok": 196,
+      "empty": 15
+    }
+  },
+  "missing_or_invalid_write_replies": [],
+  "sdk_link_failures_after_resume": [],
+  "final": {
+    "both_open": true,
+    "feedback": {
+      "0": [
+        0,
+        0,
+        21,
+        0,
+        0
+      ],
+      "1": [
+        0,
+        0,
+        21,
+        0,
+        0
+      ]
+    },
+    "ports_released": true
+  }
+}

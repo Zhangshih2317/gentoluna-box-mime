@@ -1,0 +1,51 @@
+{
+  "observation": {
+    "L": {
+      "counts": {
+        "read": {
+          "ok": 1225,
+          "short": 1
+        },
+        "write_target": {
+          "ok": 38,
+          "short": 10
+        },
+        "start": {
+          "ok": 46
+        },
+        "stop": {}
+      },
+      "read_errors_by_register": {
+        "0x0401 short": 1
+      }
+    },
+    "R": {
+      "counts": {
+        "read": {
+          "ok": 1143,
+          "crc": 1,
+          "empty": 80
+        },
+        "write_target": {
+          "ok": 41,
+          "empty": 4,
+          "short": 3
+        },
+        "start": {
+          "ok": 43,
+          "empty": 1
+        },
+        "stop": {
+          "ok": 1
+        }
+      },
+      "read_errors_by_register": {
+        "0x0401 crc": 1,
+        "0x0401 empty": 42,
+        "0x0102 empty": 15,
+        "0x0100 empty": 20,
+        "0x0418 empty": 3
+      }
+    }
+  }
+}

@@ -43,7 +43,9 @@ for pkg in gcc-11 g++-11 cpp-11; do
 done
 ```
 
-若软件源只保留新版，应按固定版本从 Ubuntu 归档取包，再执行 `dpkg-deb -x`。`sha256sum -c wrist-grippers/apex/factory.sha256` 核对原厂库和节点。现场最终定制库 SHA-256 为 `2dc21fc7b1e9ab53c83b854d8ecdb23fb041e5c8d8e23e77edad82f36683f6c9`；重新构建也需通过脚本的基线段比较、符号检查和回归测试。
+若软件源只保留新版，应按固定版本从 Ubuntu 归档取包，再执行 `dpkg-deb -x`。`sha256sum -c wrist-grippers/apex/factory.sha256` 核对原厂库和节点。重新构建需通过脚本的基线段比较、符号检查和回归测试。
+
+11 月 30 日基线和 12 月 1 日两轮 PICO 实测使用同一份定制库，SHA-256 为 `2fbd2dd3ded509c8522a8fc5b19298ea836389bd1fc84387a77408ed9d7860e8`，Robot 节点 SHA-256 为 `e198ceecc0846ee0eaeddb6bb5e1a34934a23e5c363f66f20c14c957d5071a07`。这些是现场已安装文件的指纹。v0.3.0 的逐字节复现记录留在[历版构建档案](history/release-rebuild.txt)。
 
 ## 天机 Gento 对外知识库
 

@@ -1,0 +1,4 @@
+{
+  "mode": "pico",
+  "before": "2fbd2dd3ded509c8522a8fc5b19298ea836389bd1fc84387a77408ed9d7860e8  /usr/local/lib/luna-apex-wrist/sdk/libGentoSDK.so\ne198ceecc0846ee0eaeddb6bb5e1a34934a23e5c363f66f20c14c957d5071a07  /opt/kernelmind/apex/install/marvin_ros_control/lib/marvin_ros_control/marvin_robot_node\n02ee7cd1d854439a4d2d2dec552dc63a558a9b0bad8a08a4a9ed064f7ea2722c  /opt/kernelmind/apex/install/marvin_ros_control/share/marvin_ros_control/config/robot_param_luna.yaml\n"
+}

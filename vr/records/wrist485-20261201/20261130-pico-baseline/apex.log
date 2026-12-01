@@ -1,0 +1,349 @@
+2026-11-30T14:53:58.775078+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:53:59.108699+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:53:59.343900+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8652, speed 16
+2026-11-30T14:53:59.585892+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:54:08.337160+0800 [apex_ctag_wrist]: ARM1 trigger 0.89 requested close
+2026-11-30T14:54:08.668203+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:54:08.907996+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8580, speed 17
+2026-11-30T14:54:09.383006+0800 [apex_ctag_wrist]: ARM1 moved and stopped before endpoint at 8725
+2026-11-30T14:54:11.936695+0800 [apex_ctag_wrist]: ARM0 trigger 0.05 requested open
+2026-11-30T14:54:12.256903+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:54:12.491446+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 417, speed 17
+2026-11-30T14:54:12.983596+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:54:15.454716+0800 [apex_ctag_wrist]: ARM1 suspended: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:54:18.371533+0800 [apex_ctag_wrist]: ARM1 check 1 failed: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply
+2026-11-30T14:54:20.722779+0800 [apex_ctag_wrist]: ARM1 recovered on check 2; fresh gesture required
+2026-11-30T14:54:21.146249+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:54:21.482014+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:54:21.718584+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8562, speed 10
+2026-11-30T14:54:22.200531+0800 [apex_ctag_wrist]: ARM0 moved and stopped before endpoint at 8672
+2026-11-30T14:54:25.037701+0800 [apex_ctag_wrist]: ARM0 suspended: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:54:25.425093+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:54:25.633194+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:54:27.383099+0800 [apex_ctag_wrist]: ARM0 recovered on check 1; fresh gesture required
+2026-11-30T14:54:28.433705+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:54:28.484894+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:54:28.674175+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 554, speed 18
+2026-11-30T14:54:28.916839+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:54:29.368774+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:54:29.609127+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 13, speed 0
+2026-11-30T14:54:29.609127+0800 [apex_ctag_wrist]: ARM1 reached target at 13
+2026-11-30T14:54:49.934117+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:54:50.107331+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:54:51.269501+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:54:51.509958+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 526, speed 17
+2026-11-30T14:54:51.987539+0800 [apex_ctag_wrist]: ARM0 reached target at 13
+2026-11-30T14:55:00.775821+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:55:00.787137+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:55:01.102888+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:55:01.159043+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:55:01.350401+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8815, speed 11
+2026-11-30T14:55:01.395237+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8640, speed 17
+2026-11-30T14:55:01.584825+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:55:01.632300+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:55:02.972484+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:55:02.983466+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:55:03.302922+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:55:03.353254+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:55:03.544437+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 375, speed 17
+2026-11-30T14:55:03.589672+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 320, speed 15
+2026-11-30T14:55:03.780808+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:55:03.825545+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:55:04.934995+0800 [apex_ctag_wrist]: ARM0 trigger 0.89 requested close
+2026-11-30T14:55:04.934995+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:55:05.259428+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:55:05.268644+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:55:05.497567+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8623, speed 18
+2026-11-30T14:55:05.507529+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8710, speed 14
+2026-11-30T14:55:05.737260+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:55:05.742759+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:55:06.581361+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:55:06.591449+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:55:06.915853+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:55:06.926016+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:55:07.155597+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 360, speed 16
+2026-11-30T14:55:07.164513+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 322, speed 15
+2026-11-30T14:55:07.392038+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:55:07.402690+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:55:09.001882+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:55:09.002651+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:55:09.336900+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:55:09.434007+0800 [apex_ctag_wrist]: ARM1 suspended: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:55:09.573416+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8689, speed 15
+2026-11-30T14:55:09.812547+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:55:11.777687+0800 [apex_ctag_wrist]: ARM1 recovered on check 1; fresh gesture required
+2026-11-30T14:55:14.493668+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:55:14.824569+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:55:15.086792+0800 [apex_ctag_wrist]: ARM0 suspended: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:55:15.891091+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 9000, speed 0
+2026-11-30T14:55:15.891091+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:55:17.424375+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:55:17.429209+0800 [apex_ctag_wrist]: ARM0 recovered on check 1; fresh gesture required
+2026-11-30T14:55:17.760678+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:55:18.000335+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 376, speed 17
+2026-11-30T14:55:18.240463+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:55:20.611165+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:55:20.783393+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:55:21.928775+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:55:22.167391+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 346, speed 15
+2026-11-30T14:55:22.409492+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:55:23.862197+0800 [apex_ctag_wrist]: ARM0 trigger 0.83 requested close
+2026-11-30T14:55:23.905490+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:55:24.193471+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:55:24.243587+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:55:24.436520+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8710, speed 14
+2026-11-30T14:55:24.484217+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8680, speed 15
+2026-11-30T14:55:24.677392+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:55:24.726421+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:55:26.092403+0800 [apex_ctag_wrist]: ARM0 trigger 0.18 requested open
+2026-11-30T14:55:26.146181+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:55:26.455967+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:55:26.695528+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 300, speed 14
+2026-11-30T14:55:26.933765+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:55:27.182809+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK missing; observing motion
+2026-11-30T14:55:27.423554+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 0, speed 0
+2026-11-30T14:55:27.423554+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:55:29.058678+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:55:29.069110+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:55:29.403270+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:55:29.643073+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8645, speed 17
+2026-11-30T14:55:29.886475+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:55:30.863525+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK missing; observing motion
+2026-11-30T14:55:31.101093+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 9000, speed 0
+2026-11-30T14:55:31.101093+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:55:33.180729+0800 [apex_ctag_wrist]: ARM1 trigger 0.13 requested open
+2026-11-30T14:55:33.192571+0800 [apex_ctag_wrist]: ARM0 trigger 0.07 requested open
+2026-11-30T14:55:33.520244+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:55:33.530978+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:55:33.760905+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 330, speed 15
+2026-11-30T14:55:33.771590+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 291, speed 14
+2026-11-30T14:55:33.999735+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:55:34.009187+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:55:35.563423+0800 [apex_ctag_wrist]: ARM1 trigger 0.98 requested close
+2026-11-30T14:55:35.604137+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:55:35.895258+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:55:36.135528+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8671, speed 16
+2026-11-30T14:55:36.373829+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:55:40.225204+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:55:40.462952+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8726, speed 14
+2026-11-30T14:55:40.702064+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:55:44.493376+0800 [apex_ctag_wrist]: ARM0 trigger 0.20 requested open
+2026-11-30T14:55:44.524570+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:55:44.848482+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:55:44.875144+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:55:45.091387+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 359, speed 16
+2026-11-30T14:55:45.113444+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 341, speed 15
+2026-11-30T14:55:45.333856+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:55:45.352311+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:55:48.034248+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:55:48.055069+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:55:48.369158+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:55:48.390152+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:55:48.608966+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8641, speed 17
+2026-11-30T14:55:48.629493+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8709, speed 14
+2026-11-30T14:55:48.845368+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:55:48.867455+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:55:52.192177+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:55:52.246066+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:55:52.530339+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:55:52.576515+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:55:52.771242+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 312, speed 14
+2026-11-30T14:55:52.816890+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 332, speed 15
+2026-11-30T14:55:53.009047+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:55:53.054561+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:55:56.302244+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:55:56.312626+0800 [apex_ctag_wrist]: ARM0 trigger 0.80 requested close
+2026-11-30T14:55:56.636724+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:55:56.645156+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:55:56.878593+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8666, speed 16
+2026-11-30T14:55:56.884359+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8708, speed 14
+2026-11-30T14:55:57.119309+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:55:57.120288+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:56:00.047571+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:56:00.069015+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:56:00.385488+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:56:00.408614+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:56:00.625795+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 377, speed 17
+2026-11-30T14:56:00.651804+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 268, speed 13
+2026-11-30T14:56:00.865556+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:56:00.890778+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:56:02.896460+0800 [apex_ctag_wrist]: ARM0 trigger 0.95 requested close
+2026-11-30T14:56:02.927400+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:56:03.862643+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:56:04.011346+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:56:04.105641+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8689, speed 15
+2026-11-30T14:56:04.346784+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:56:04.966511+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 9000, speed 0
+2026-11-30T14:56:04.966511+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:56:07.058190+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:56:07.109865+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:56:07.398426+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:56:07.636755+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 377, speed 17
+2026-11-30T14:56:07.879116+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:56:08.218578+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:56:08.458410+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 312, speed 14
+2026-11-30T14:56:08.698975+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:56:11.323212+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:56:11.354264+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:56:11.651050+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:56:11.686269+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:56:11.890262+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8690, speed 15
+2026-11-30T14:56:11.928757+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8664, speed 16
+2026-11-30T14:56:12.131395+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:56:12.169714+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:56:14.885276+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:56:14.886264+0800 [apex_ctag_wrist]: ARM1 trigger 0.18 requested open
+2026-11-30T14:56:15.998416+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:56:16.238914+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 316, speed 14
+2026-11-30T14:56:16.476167+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:56:19.948998+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK missing; observing motion
+2026-11-30T14:56:20.188581+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 0, speed 0
+2026-11-30T14:56:20.188581+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:56:22.327226+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:56:22.328162+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:56:22.662905+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:56:22.904979+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8644, speed 17
+2026-11-30T14:56:23.151306+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:56:23.436074+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:56:23.676449+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8729, speed 13
+2026-11-30T14:56:23.916800+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:56:29.535375+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:56:29.535375+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:56:29.871370+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:56:30.111175+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 361, speed 16
+2026-11-30T14:56:30.356479+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:56:30.645051+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:56:30.885514+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 321, speed 15
+2026-11-30T14:56:31.126301+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:56:32.605618+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:56:32.605618+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:56:32.939856+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:56:33.173513+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8599, speed 18
+2026-11-30T14:56:33.411943+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:56:33.718636+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:56:33.967032+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8800, speed 11
+2026-11-30T14:56:34.205106+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:56:36.080138+0800 [apex_ctag_wrist]: ARM0 trigger 0.15 requested open
+2026-11-30T14:56:36.081036+0800 [apex_ctag_wrist]: ARM1 trigger 0.07 requested open
+2026-11-30T14:56:36.414086+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:56:36.415561+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:56:36.652027+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 324, speed 15
+2026-11-30T14:56:36.655028+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 377, speed 17
+2026-11-30T14:56:36.888387+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:56:36.896511+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:56:56.642875+0800 [apex_ctag_wrist]: ARM1 suspended: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:56:59.557853+0800 [apex_ctag_wrist]: ARM1 check 1 failed: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply
+2026-11-30T14:57:01.900282+0800 [apex_ctag_wrist]: ARM1 recovered on check 2; fresh gesture required
+2026-11-30T14:57:24.976045+0800 [apex_ctag_wrist]: ARM0 trigger 0.97 requested close
+2026-11-30T14:57:24.976844+0800 [apex_ctag_wrist]: ARM1 trigger 0.93 requested close
+2026-11-30T14:57:25.316780+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:57:25.352972+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:57:25.556312+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8026, speed 5
+2026-11-30T14:57:25.589611+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 6919, speed 0
+2026-11-30T14:57:26.034460+0800 [apex_ctag_wrist]: ARM1 moved and stopped before endpoint at 8019
+2026-11-30T14:57:26.062861+0800 [apex_ctag_wrist]: ARM0 moved and stopped before endpoint at 6911
+2026-11-30T14:57:35.705759+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:57:35.747902+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:57:36.085439+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:57:36.321659+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 386, speed 12
+2026-11-30T14:57:36.795109+0800 [apex_ctag_wrist]: ARM1 reached target at 10
+2026-11-30T14:57:36.811627+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:57:37.047883+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 376, speed 12
+2026-11-30T14:57:37.521658+0800 [apex_ctag_wrist]: ARM0 reached target at 15
+2026-11-30T14:57:44.408359+0800 [apex_ctag_wrist]: ARM0 suspended: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:57:46.753013+0800 [apex_ctag_wrist]: ARM0 recovered on check 1; fresh gesture required
+2026-11-30T14:57:50.918951+0800 [apex_ctag_wrist]: ARM1 suspended: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:57:51.162761+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:57:52.278035+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:57:52.517373+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 7800, speed 2
+2026-11-30T14:57:52.996436+0800 [apex_ctag_wrist]: ARM0 moved and stopped before endpoint at 7797
+2026-11-30T14:57:53.833431+0800 [apex_ctag_wrist]: ARM1 check 1 failed: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply
+2026-11-30T14:57:56.179017+0800 [apex_ctag_wrist]: ARM1 recovered on check 2; fresh gesture required
+2026-11-30T14:58:06.254630+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:58:08.048717+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK missing; observing motion
+2026-11-30T14:58:08.290307+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 6541, speed 0
+2026-11-30T14:58:08.528731+0800 [apex_ctag_wrist]: ARM1 moved and stopped before endpoint at 6541
+2026-11-30T14:58:18.155050+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:58:18.984921+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:58:19.221277+0800 [apex_ctag_wrist]: ARM0 trigger 0.04 requested open
+2026-11-30T14:58:19.222032+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 247, speed 7
+2026-11-30T14:58:19.550180+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:58:19.697444+0800 [apex_ctag_wrist]: ARM1 reached target at 10
+2026-11-30T14:58:19.789859+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 316, speed 10
+2026-11-30T14:58:20.268152+0800 [apex_ctag_wrist]: ARM0 reached target at 14
+2026-11-30T14:58:29.989226+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:58:30.011190+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:58:30.317492+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:58:30.345100+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:58:30.557552+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8663, speed 17
+2026-11-30T14:58:30.582806+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8718, speed 14
+2026-11-30T14:58:30.794179+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:58:30.820785+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:58:32.049243+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:58:32.049243+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:58:32.373774+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:58:32.379529+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:58:32.612593+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 337, speed 15
+2026-11-30T14:58:32.618355+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 379, speed 17
+2026-11-30T14:58:32.850828+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:58:32.859239+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T14:58:34.896808+0800 [apex_ctag_wrist]: ARM0 suspended: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:58:37.812711+0800 [apex_ctag_wrist]: ARM0 check 1 failed: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply
+2026-11-30T14:58:40.730555+0800 [apex_ctag_wrist]: ARM0 check 2 failed: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply
+2026-11-30T14:58:40.779944+0800 [apex_ctag_wrist]: ARM1 trigger 0.88 requested close
+2026-11-30T14:58:41.111035+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:58:41.346504+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 7708, speed 2
+2026-11-30T14:58:41.838336+0800 [apex_ctag_wrist]: ARM1 moved and stopped before endpoint at 7708
+2026-11-30T14:58:43.072501+0800 [apex_ctag_wrist]: ARM0 recovered on check 3; fresh gesture required
+2026-11-30T14:58:43.872703+0800 [apex_ctag_wrist]: ARM1 suspended: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:58:46.213405+0800 [apex_ctag_wrist]: ARM1 recovered on check 1; fresh gesture required
+2026-11-30T14:58:47.489080+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:58:49.861519+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:58:50.099815+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 7950, speed 1
+2026-11-30T14:58:50.576967+0800 [apex_ctag_wrist]: ARM0 moved and stopped before endpoint at 7951
+2026-11-30T14:59:02.347248+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:59:03.448877+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:59:03.690415+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 346, speed 11
+2026-11-30T14:59:04.173996+0800 [apex_ctag_wrist]: ARM0 reached target at 14
+2026-11-30T14:59:09.394675+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:59:09.731027+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:59:11.174192+0800 [apex_ctag_wrist]: ARM1 suspended: wrist displaced opposite requested direction; first check in 2s
+2026-11-30T14:59:13.746203+0800 [apex_ctag_wrist]: ARM1 recovered on check 1; fresh gesture required
+2026-11-30T14:59:15.416325+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:59:15.757175+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:59:16.468386+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 7746, speed 0
+2026-11-30T14:59:16.706658+0800 [apex_ctag_wrist]: ARM1 moved and stopped before endpoint at 7746
+2026-11-30T14:59:17.293349+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:59:17.670473+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:59:17.911128+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 365, speed 12
+2026-11-30T14:59:18.151575+0800 [apex_ctag_wrist]: ARM1 reached target at 19
+2026-11-30T14:59:23.935529+0800 [apex_ctag_wrist]: ARM0 suspended: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:59:25.174346+0800 [apex_ctag_wrist]: ARM1 trigger 0.89 requested close
+2026-11-30T14:59:25.552415+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:59:25.791590+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 8651, speed 17
+2026-11-30T14:59:26.024433+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:59:26.849089+0800 [apex_ctag_wrist]: ARM0 check 1 failed: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply
+2026-11-30T14:59:29.762483+0800 [apex_ctag_wrist]: ARM0 check 2 failed: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply
+2026-11-30T14:59:32.108860+0800 [apex_ctag_wrist]: ARM0 recovered on check 3; fresh gesture required
+2026-11-30T14:59:37.737460+0800 [apex_ctag_wrist]: ARM1 suspended: ARM1/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T14:59:38.439469+0800 [apex_ctag_wrist]: ARM0 trigger 1.00 requested close
+2026-11-30T14:59:39.555093+0800 [apex_ctag_wrist]: ARM0 target 9000 start ACK received; observing motion
+2026-11-30T14:59:39.795624+0800 [apex_ctag_wrist]: ARM0 target 9000 execution confirmed at 8739, speed 13
+2026-11-30T14:59:40.036494+0800 [apex_ctag_wrist]: ARM0 reached target at 9000
+2026-11-30T14:59:40.081631+0800 [apex_ctag_wrist]: ARM1 recovered on check 1; fresh gesture required
+2026-11-30T14:59:41.381277+0800 [apex_ctag_wrist]: ARM0 trigger 0.00 requested open
+2026-11-30T14:59:41.719201+0800 [apex_ctag_wrist]: ARM0 target 0 start ACK received; observing motion
+2026-11-30T14:59:41.959292+0800 [apex_ctag_wrist]: ARM0 target 0 execution confirmed at 277, speed 13
+2026-11-30T14:59:42.197559+0800 [apex_ctag_wrist]: ARM0 reached target at 0
+2026-11-30T14:59:44.940723+0800 [apex_ctag_wrist]: ARM1 trigger 1.00 requested close
+2026-11-30T14:59:45.310441+0800 [apex_ctag_wrist]: ARM1 target 9000 start ACK received; observing motion
+2026-11-30T14:59:45.551367+0800 [apex_ctag_wrist]: ARM1 target 9000 execution confirmed at 9000, speed 0
+2026-11-30T14:59:45.551367+0800 [apex_ctag_wrist]: ARM1 reached target at 9000
+2026-11-30T14:59:46.226477+0800 [apex_ctag_wrist]: ARM1 trigger 0.00 requested open
+2026-11-30T14:59:46.560435+0800 [apex_ctag_wrist]: ARM1 target 0 start ACK received; observing motion
+2026-11-30T14:59:46.800499+0800 [apex_ctag_wrist]: ARM1 target 0 execution confirmed at 382, speed 17
+2026-11-30T14:59:47.041053+0800 [apex_ctag_wrist]: ARM1 reached target at 0
+2026-11-30T15:00:11.230753+0800 [VR_reader]: Heartbeat timeout
+2026-11-30T15:00:14.061606+0800 [apex_ctag_wrist]: ARM0 suspended: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply; first check in 2s
+2026-11-30T15:00:16.977231+0800 [apex_ctag_wrist]: ARM0 check 1 failed: ARM0/485A function=0x03 register=0x0401 received=0: empty wrist register reply
+2026-11-30T15:00:19.321997+0800 [apex_ctag_wrist]: ARM0 recovered on check 2; fresh gesture required

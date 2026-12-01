@@ -1,0 +1,23 @@
+{
+  "mode": "isolated_replay",
+  "profile_events_sent": 369,
+  "same_tool_sdk": true,
+  "empty_grippers": true,
+  "controller_released": true,
+  "final_feedback": {
+    "L": [
+      0,
+      0,
+      21,
+      0,
+      0
+    ],
+    "R": [
+      0,
+      0,
+      21,
+      0,
+      0
+    ]
+  }
+}

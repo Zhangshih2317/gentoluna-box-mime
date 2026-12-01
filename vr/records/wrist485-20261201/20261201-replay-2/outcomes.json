@@ -1,0 +1,20 @@
+{
+  "edge_outcomes": {
+    "endpoint": 90,
+    "apex_request_without_start": 6,
+    "without_matching_request": 3,
+    "motion_without_endpoint": 1
+  },
+  "edge_outcomes_by_side": {
+    "L": {
+      "endpoint": 46,
+      "apex_request_without_start": 2
+    },
+    "R": {
+      "endpoint": 44,
+      "apex_request_without_start": 4,
+      "without_matching_request": 3,
+      "motion_without_endpoint": 1
+    }
+  }
+}
